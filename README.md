@@ -41,7 +41,7 @@ endmodule
 
 ```
 ### Testbench Program
-'''
+```
 // gedit tb3.v
 module tb3;
  reg A, B;
@@ -76,7 +76,7 @@ hierarchy
  #10 $finish;
  end
 endmodule
-'''
+```
 
 ### Truth Table
 <img width="650" height="126" alt="Screenshot 2026-12-03 213641" src="https://github.com/user-attachments/assets/a2652c02-8197-4345-adc3-b0a6e79f187b" />
