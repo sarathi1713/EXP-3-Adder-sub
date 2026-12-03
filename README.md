@@ -19,14 +19,68 @@ half_add_sub_tb.v	Stimulus and VCD generation
 
 ### Verilog Program
 ```
+// gedit half_add_sub.v
+module half_adder (
+ input wire A,
+ input wire B,
+ output wire Sum,
+ output wire Carry
+);
+ assign Sum = A ^ B; // XOR
+ assign Carry = A & B; // AND
+endmodule
+module half_subtractor (
+ input wire A,
+ input wire B,
+ output wire Diff,
+ output wire Borrow
+);
+ assign Diff = A ^ B; // XOR
+ assign Borrow = (~A) & B; // A' . B
+endmodule
+
 ```
 ### Testbench Program
-
+'''
+// gedit tb3.v
+module tb3;
+ reg A, B;
+ wire Sum, Carry;
+ wire Diff, Borrow;
+ // Instantiate the Half Adder
+ half_adder ha_uut (
+ .A(A),
+ .B(B),
+ .Sum(Sum),
+ .Carry(Carry)
+ );
+ // Instantiate the Half Subtractor
+ half_subtractor hs_uut (
+ .A(A),
+ .B(B),
+ .Diff(Diff),
+ .Borrow(Borrow)
+ );
+ initial begin
+ // ---- VCD dump setup ----
+ $dumpfile("half_add_sub.vcd"); // name of the VCD file to be generated
+ $dumpvars(0, tb3); // dump all signals in this testbench
+hierarchy
+ // ---- Apply all 4 input combinations ----
+ $monitor("Time=%0t A=%b B=%b | Sum=%b Carry=%b | Diff=%b Borrow=%b",
+ $time, A, B, Sum, Carry, Diff, Borrow);
+ A = 0; B = 0; #10;
+ A = 0; B = 1; #10;
+ A = 1; B = 0; #10;
+ A = 1; B = 1; #10;
+ #10 $finish;
+ end
+endmodule
+'''
 
 ### Truth Table
+<img width="650" height="126" alt="Screenshot 2026-12-03 213641" src="https://github.com/user-attachments/assets/a2652c02-8197-4345-adc3-b0a6e79f187b" />
 
-
-<img width="645" height="87" alt="TT3" src="https://github.com/user-attachments/assets/37e33bb3-d647-45d5-b610-c255d7e41b8b" />
 
 ### Simulation Procedure
 
@@ -84,6 +138,9 @@ The Half Adder and Half Subtractor were realized using Verilog HDL:
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
 
 ### Output
+
+<img width="972" height="202" alt="Screenshot 2026-12-03 213822" src="https://github.com/user-attachments/assets/d1b5affa-1391-488f-8a75-1b23e463e7b3" />
+<img width="973" height="232" alt="Screenshot 2026-12-03 213906" src="https://github.com/user-attachments/assets/e48aab81-0c25-4476-bed1-a321658e63b1" />
 
 
 ### Viva-Voce Questions
